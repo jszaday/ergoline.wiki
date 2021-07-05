@@ -23,7 +23,7 @@ To build `ergc.jar`, now run the following:
     sbt assembly
     alias ergc="java -jar $(pwd)/ergc.jar"
 
-Now, test and run an example!
+Now, test and run an example:
 
     ergc examples/hello.erg
     charmrun +p1 (++local) ./a.out
