@@ -26,7 +26,7 @@ To build `ergc.jar`, now run the following:
 Now, test and run an example:
 
     ergc examples/hello.erg
-    charmrun +p1 (++local) ./a.out
+    charmrun $OPTS ./a.out
 
 Note, various options can be passed through `ergc` to the underlying (C++) compiler. For best performance, we recommend building with `-Ofast` whenever possible. For instance:
 
