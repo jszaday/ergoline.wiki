@@ -3,7 +3,7 @@ Any instantiable user-level type with a constructor tagged with `@entry` can be 
 Types can be proxified using a suffix starting with `@`, these are listed below:
 * `@` or `@chare` — Enables instantiating a class as a singleton chare. (`@` may be deprecated moving forward.)
 * `@array[1-6]d` — Enables instantiating a class as a chare-array, e.g., `foo@array1d`.
-* `@[node]group` — Enables instantiating a class as a chare-group or chare-nodegroup.
+* `@[node?]group` — Enables instantiating a class as a chare-group or chare-nodegroup.
 
 Collectives have designated suffixes for their sections and elements, formed with the `{@}` and `[@]` prefix, respectively. For example, `foo[@]array1d` corresponds to an element of a `foo@array1d` collective.
 
