@@ -18,7 +18,7 @@ Ergoline borrows Scala's upper-bound (`<:`) and lower-bound (`>:`) operators.
     birds_only<duck>  // OK!
 
 # Where-Clauses
-Like C# and Swift, Ergoline has a `where` keyword for selectively enabling specializables depending on a specialization's type parameters. This functionality closely relates to C++'s `std::enable_if`.
+Like C# and Swift, Ergoline has a `where` keyword for selectively enabling specializables depending on a specialization's type parameters. This functionality closely relates to C++'s `std::enable_if`. Note, relational operators are translated to implicit where-clauses.
 
 # Constants
 Like C++, Ergoline can also use "facades" to represent constants as types. For example, a class may have an `int` as one of its type parameters.
@@ -30,3 +30,20 @@ Like C++, Ergoline can also use "facades" to represent constants as types. For e
 
 # Tuple Multiplication
 Ergoline can form tuple types using the `.*` operator, for example `(int) .* 3` corresponds to `(int, int, int)`.
+
+# Disambiguation
+When multiple specializables match a specialization, they are ordered as follows:
+1. Those without Where-Clauses or Template Args.
+2. Those with both Template-Args and Where-Clauses.
+3. Those with Template-Args and without Where-Clauses.
+
+For example, in the following situation:
+
+    trait bar { ... }
+    class foo extends bar { ... }
+
+    def baz(f: foo) { ... }          // (1)
+    def baz<A <: bar>(a: A) { ... }  // (2)
+    def baz<A>(a: A) { ... }         // (3)
+
+Thus, a call to `baz` will resolve to `(1)`. If `(1)` is commented out, it will resolve to `(2)`, and so on and so forth.
