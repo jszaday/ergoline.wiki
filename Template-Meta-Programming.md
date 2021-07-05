@@ -51,3 +51,5 @@ Thus, a call to `baz` would resolve as `(1)`; calls would resolve to `(2)` if `(
 Note, replacing (1) with the following definition would cause an irreconcilable ambiguity:
 
     def baz<A>(a: A) where a == foo { ... }
+
+In the future, this could be resolved if a mechanism for simplifying function definitions is added (rewriting the above to `(1)`).
