@@ -46,4 +46,8 @@ For example, in the following situation:
     def baz<A <: bar>(a: A) { ... }  // (2)
     def baz<A>(a: A) { ... }         // (3)
 
-Thus, a call to `baz` will resolve to `(1)`. If `(1)` is commented out, it will resolve to `(2)`, and so on and so forth.
+Thus, a call to `baz` would resolve as `(1)`; calls would resolve to `(2)` if `(1)` is removed.
+
+Note, replacing (1) with the following definition would cause an irreconcilable ambiguity:
+
+    def baz<A>(a: A) where a == foo { ... }
