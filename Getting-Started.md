@@ -21,6 +21,9 @@ If an installation of [Hypercomm](https://github.com/jszaday/hypercomm) is alrea
 To build `ergc.jar`, now run the following:
 
     sbt assembly
+
+Along with `ERG_HOME`, we recommend adding this alias to your environment:
+
     alias ergc="java -jar $(pwd)/ergc.jar"
 
 Now, test and run an example:
