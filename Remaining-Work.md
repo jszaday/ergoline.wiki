@@ -5,3 +5,4 @@ Other than that, we need to:
   * Add support for `@migratable` threads.
   * Make Hypercomm's components migratable.
 * Add support for array-slicing syntax.
+* Add support for await "and/or" (futures).
