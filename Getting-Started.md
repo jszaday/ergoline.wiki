@@ -1,6 +1,6 @@
 To build Ergoline, you will need:
-* [SBT](https://www.scala-sbt.org/index.html) (tested with v1.4.6-1.4.9)
-* An Installation of JDK (tested with JDK v8-16, we recommend [Oracle's builds](https://www.oracle.com/java/technologies/javase-jdk16-downloads.html))
+* [SBT](https://www.scala-sbt.org/index.html) (tested with v1.4.6+)
+* An Installation of JDK (tested with JDK v8+, we recommend [Oracle's builds](https://www.oracle.com/java/technologies/javase-jdk16-downloads.html))
 * An Installation of Charm++ (present at `CHARM_HOME`)
 
 Checkout Ergoline's repo:
