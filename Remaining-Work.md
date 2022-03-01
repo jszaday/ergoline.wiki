@@ -6,3 +6,5 @@ Other than that, we need to:
   * Make Hypercomm's components migratable.
 * Add support for array-slicing syntax.
 * Add support for await "and/or" (futures).
+* Enable not initializing members when they're default constructible?
+* Add support for default parameter values?
